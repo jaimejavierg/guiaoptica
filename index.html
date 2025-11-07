@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva de Óptica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVEMeaPoAbJNdMYGNhLvVJVANUunNmuMLH6ocUOiiHIqQDhtODg=" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0i8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURPl3nxapTCwMSmLKcnSkyA_Zd5i5wLWSF2sCqPfKMxJHIAPcsPrmg" crossorigin="anonymous"></script>
+    
+    <!-- NUEVO ESTILO DE ÓPTICA -->
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc; /* Fallback */
+            background-image: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+            color: #1e293b;
+        }
+        
+        /* Tema de color Azul/Cian */
+        .gradient-text { 
+            background: -webkit-linear-gradient(45deg, #0ea5e9, #0891b2); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .gradient-bg { 
+            background: linear-gradient(to right, #0ea5e9, #06b6d4); 
+        }
+
+        /* Tarjeta con efecto "Vidrio Esmerilado" */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Caja de Fórmulas - Tema Claro */
+        .formula-box { 
+            background-color: #e0f2fe; /* light-sky-100 */
+            border-left: 4px solid #0ea5e9; /* sky-500 */
+            padding: 1.25rem; 
+            margin: 1.5rem 0; 
+            border-radius: 0.5rem; 
+            color: #0c4a6e; /* sky-900 */
+            text-align: center; 
+            font-size: 1.1em; 
+        }
+        
+        /* Estilo de botones de opción - Tema Claro */
+        .btn-option { 
+            transition: all 0.2s ease; 
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-option:hover:not(:disabled) { 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); 
+            background-color: #f0f9ff;
+            border-color: #0ea5e9;
+        }
+        
+        /* Feedback de botones - Tema Claro */
+        .feedback-correct { color: #15803d; font-weight: 500; }
+        .feedback-incorrect { color: #b91c1c; font-weight: 500; }
+        .btn-correct { 
+            background-color: #dcfce7 !important; 
+            border-color: #22c55e !important; 
+            color: #166534 !important; 
+        }
+        .btn-incorrect { 
+            background-color: #fee2e2 !important; 
+            border-color: #ef4444 !important; 
+            color: #b91c1c !important; 
+        }
+        
+        /* Animación de página */
+        .page { display: none; animation: fadeIn 0.5s; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Barra de Progreso Animada */
+        .progress-bar-container { 
+            width: 100%; 
+            background-color: #e2e8f0; 
+            border-radius: 9999px; 
+            height: 0.75rem; 
+            overflow: hidden;
+        }
+        .progress-bar { 
+            height: 100%; 
+            border-radius: 9999px; 
+            transition: width 0.4s ease-in-out;
+            background: linear-gradient(90deg, #0ea5e9, #06b6d4, #0ea5e9);
+            background-size: 200% 100%;
+            animation: shimmer-progress 3s linear infinite;
+        }
+        @keyframes shimmer-progress {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Estilo inputs - Tema Claro */
+        .completion-input { 
+            background-color: #f1f5f9; 
+            border: 2px solid #cbd5e1; 
+        }
+        .completion-input.correct { border-color: #22c55e; }
+        .completion-input.incorrect { border-color: #ef4444; }
+
+        dt { font-weight: 600; color: #1e293b; margin-top: 1rem; }
+        dd { margin-left: 1.5rem; margin-bottom: 0.5rem; color: #475569; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
+
+        <header id="guide-header" class="text-center mb-8 hidden">
+             <h1 class="text-4xl font-bold gradient-text">Guía Interactiva de Óptica</h1>
+        </header>
+        <div id="progress-bar-container" class="progress-bar-container shadow-inner mb-8 hidden">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div id="page-container">
+            <!-- Page 1: Introduction -->
+            <div id="page-1" class="page active">
+                <section class="text-center min-h-[70vh] flex flex-col justify-center">
+                    <h1 class="text-5xl font-bold mb-4 gradient-text">Guía Interactiva de Óptica Geométrica</h1>
+                    <p class="text-xl text-slate-500 mb-8">Un recurso completo para dominar la reflexión, la refracción y las leyes de la luz.</p>
+                    
+                    <!-- Tarjeta de Introducción con efecto vidrio -->
+                    <div class="my-12 p-8 glass-card">
+                        <h2 class="text-2xl font-semibold text-sky-800 mb-6">Objetivos de Aprendizaje</h2>
+                        <ul class="list-none text-left max-w-lg mx-auto space-y-3 text-lg">
+                            <li class="flex items-center text-slate-700"><svg class="w-6 h-6 mr-3 text-sky-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Comprender la naturaleza de la luz y sus propiedades.</li>
+                            <li class="flex items-center text-slate-700"><svg class="w-6 h-6 mr-3 text-sky-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Dominar la Ley de Reflexión y la formación de imágenes.</li>
+                            <li class="flex items-center text-slate-700"><svg class="w-6 h-6 mr-3 text-sky-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Aplicar la Ley de Snell y el índice de refracción.</li>
+                            <li class="flex items-center text-slate-700"><svg class="w-6 h-6 mr-3 text-sky-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Resolver problemas conceptuales y numéricos de óptica.</li>
+                        </ul>
+                    </div>
+                    <button onclick="navigate(1)" class="gradient-bg hover:opacity-90 text-white font-bold py-3 px-8 rounded-lg text-lg transition duration-300 transform hover:scale-105 hover:shadow-xl">Comenzar Guía</button>
+                </section>
+            </div>
+
+            <!-- Theory Pages -->
+            <div id="page-2" class="page">
+                <section class="glass-card p-8">
+                    <h2 class="text-3xl font-semibold text-sky-800 mb-6 border-b border-gray-300 pb-3">1. Naturaleza y Propiedades de la Luz</h2>
+                    <div class="space-y-6 text-lg text-slate-700">
+                        <p>La <strong class="text-gray-900">óptica</strong> es la rama de la física que estudia el comportamiento y las propiedades de la luz. Históricamente, ha habido un debate sobre si la luz es una partícula o una onda. Hoy, la mecánica cuántica nos dice que tiene una <strong class="text-gray-900">naturaleza dual</strong>: se propaga como una onda electromagnética pero interactúa con la materia (se emite y absorbe) como una partícula llamada fotón.</p>
+                        <p>La <strong class="text-gray-900">Óptica Geométrica</strong>, que es el foco de esta guía, es un modelo simplificado donde tratamos a la luz como <strong class="text-gray-900">rayos</strong> que viajan en línea recta. Este modelo es excelente para explicar los fenómenos de reflexión y refracción.</p>
+                        
+                        <h3 class="text-xl font-semibold text-sky-700 pt-4">Propiedades Ondulatorias de la Luz</h3>
+                         <dl class="text-slate-600">
+                            <dt>Reflexión:</dt>
+                            <dd>Ocurre cuando la luz incide sobre una superficie y rebota, regresando al medio del cual proviene. Es el principio de funcionamiento de los espejos.</dd>
+                            <dt>Refracción:</dt>
+                            <dd>Es el cambio de dirección que experimenta la luz al pasar de un medio a otro con diferente "densidad óptica" (diferente índice de refracción).</dd>
+                            <dt>Difracción:</dt>
+                            <dd>La luz se curva ligeramente al pasar por un obstáculo o a través de una abertura pequeña. Este fenómeno demuestra que la luz no siempre viaja en perfecta línea recta.</dd>
+                            <dt>Interferencia:</dt>
+                            <dd>Se produce cuando dos o más ondas de luz se superponen, sumando sus amplitudes. Esto puede crear patrones de luz brillante (interferencia constructiva) y oscuridad (interferencia destructiva).</dd>
+                        </dl>
+                    </div>
+                </section>
+            </div>
+            
+            <div id="page-3" class="page">
+                <section class="glass-card p-8">
+                    <h2 class="text-3xl font-semibold text-sky-800 mb-6 border-b border-gray-300 pb-3">2. Reflexión y Ley de la Reflexión</h2>
+                    <p class="text-lg text-slate-700">La reflexión ocurre cuando un rayo de luz golpea una superficie y rebota. El modelo de rayos nos permite predecir esta trayectoria con una ley muy simple.</p>
+                    <p class="mt-2 text-lg text-slate-700">Para analizar la reflexión, siempre medimos los ángulos con respecto a la <strong class="text-gray-900">Normal</strong>, una línea imaginaria perpendicular a la superficie en el punto donde incide la luz.</p>
+                    <div class="formula-box">Ley de la Reflexión: $\theta_i = \theta_r$</div>
+                    <dl class="text-slate-600">
+                        <dd class="!ml-0"><strong class="text-gray-900">$\theta_i$ (Ángulo de incidencia):</strong> El ángulo entre el rayo incidente y la normal.</dd>
+                        <dd class="!ml-0"><strong class="text-gray-900">$\theta_r$ (Ángulo de reflexión):</strong> El ángulo entre el rayo reflejado y la normal.</dd>
+                    </dl>
+                    
+                    <h3 class="text-xl font-semibold text-sky-700 pt-4">Imágenes en Espejos Planos</h3>
+                    <p class="mt-2 text-lg text-slate-700">Cuando te miras en un espejo plano, la luz de tu rostro se refleja en él siguiendo esta ley. Tu cerebro interpreta los rayos reflejados como si vinieran de un punto <strong class="text-gray-900">detrás</strong> del espejo. Esta es la razón por la que tu imagen en un espejo plano siempre es:</p>
+                    <ul class="list-disc list-inside ml-4 text-slate-600">
+                        <li><strong class="text-gray-900">Virtual:</strong> La imagen parece estar detrás del espejo; los rayos de luz no provienen realmente de allí.</li>
+                        <li><strong class="text-gray-900">Derecha:</strong> No está invertida (tu cabeza sigue apuntando hacia arriba).</li>
+                        <li><strong class="text-gray-900">Del mismo tamaño:</strong> La imagen no es más grande ni más pequeña que el objeto.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div id="page-4" class="page">
+                <section class="glass-card p-8">
+                    <h2 class="text-3xl font-semibold text-sky-800 mb-6 border-b border-gray-300 pb-3">3. Refracción y Ley de Snell</h2>
+                    <p class="text-lg text-slate-700">La refracción es el fenómeno que ocurre cuando la luz cambia de medio, por ejemplo, al pasar del aire al agua. Este cambio de medio provoca un cambio en la <strong class="text-gray-900">velocidad</strong> de la luz, lo que a su vez causa un cambio en su <strong class="text-gray-900">dirección</strong> de propagación.</p>
+                    
+                    <h3 class="text-xl font-semibold text-sky-700 pt-4">Índice de Refracción ($n$)</h3>
+                    <p class="mt-2 text-lg text-slate-700">Cada material transparente tiene un índice de refracción, que nos dice cuánto se frena la luz al pasar por él.</p>
+                    <div class="formula-box">$n = \frac{c}{v}$</div>
+                    <dl class="text-slate-600">
+                        <dd class="!ml-0"><strong class="text-gray-900">$c$</strong>: Velocidad de la luz en el vacío ($ \approx 3 \times 10^8 \text{ m/s}$).</dd>
+                        <dd class="!ml-0"><strong class="text-gray-900">$v$</strong>: Velocidad de la luz en el medio.</dd>
+                    </dl>
+                    <p class="mt-2 text-lg text-slate-700">Por definición, el vacío tiene $n=1$. El aire tiene $n \approx 1.0003$, por lo que usualmente lo aproximamos a $1$. Medios más densos, como el agua ($n=1.33$) o el vidrio ($n=1.5$), tienen índices mayores.</p>
+                    
+                    <h3 class="text-xl font-semibold text-sky-700 pt-4">Ley de Snell</h3>
+                    <p class="mt-2 text-lg text-slate-700">Esta ley relaciona los ángulos de incidencia y refracción con los índices de refracción de los dos medios:</p>
+                    <div class="formula-box">$n_1 \sin(\theta_1) = n_2 \sin(\theta_2)$</div>
+                    <dl class="text-slate-600">
+                        <dd class="!ml-0"><strong class="text-gray-900">$n_1, \theta_1$</strong>: Índice y ángulo de incidencia en el primer medio.</dd>
+                        <dd class="!ml-0"><strong class="text-gray-900">$n_2, \theta_2$</strong>: Índice y ángulo de refracción en el segundo medio.</dd>
+                    </dl>
+                    <p class="mt-2 text-lg text-slate-700">Regla clave: Si la luz pasa de un medio rápido a uno lento (ej. aire a agua, $n_1 < n_2$), se desvía <strong class="text-gray-900">hacia</strong> la normal ($\theta_1 > \theta_2$). Si pasa de uno lento a uno rápido (ej. agua a aire, $n_1 > n_2$), se desvía <strong class="text-gray-900">alejándose</strong> de la normal.</p>
+                </section>
+            </div>
+
+            <div id="page-5" class="page">
+                <section class="glass-card p-8">
+                    <h2 class="text-3xl font-semibold text-sky-800 mb-6 border-b border-gray-300 pb-3">4. Reflexión Total Interna</h2>
+                    <p class="text-lg text-slate-700">Este es un fenómeno especial que solo ocurre cuando la luz viaja de un medio <strong class="text-gray-900">más denso (mayor $n_1$)</strong> a uno <strong class="text-gray-900">menos denso (menor $n_2$)</strong>, como del agua al aire.</p>
+                    <p class="mt-2 text-lg text-slate-700">Según la Ley de Snell, al alejarse de la normal, el ángulo de refracción $\theta_2$ siempre es mayor que el de incidencia $\theta_1$. Si aumentamos $\theta_1$, llegará un punto en que $\theta_2$ sea exactamente $90^\circ$, es decir, el rayo refractado sale rasante a la superficie.</p>
+                    <h3 class="text-xl font-semibold text-sky-700 pt-4">Ángulo Crítico ($\theta_c$)</h3>
+                    <p class="mt-2 text-lg text-slate-700">El ángulo de incidencia para el cual el ángulo de refracción es $90^\circ$ se llama ángulo crítico.</p>
+                    <div class="formula-box">$n_1 \sin(\theta_c) = n_2 \sin(90^\circ) \implies \sin(\theta_c) = \frac{n_2}{n_1}$</div>
+                    <p class="mt-4 text-lg text-slate-700">Si el ángulo de incidencia es <strong class="text-gray-900">mayor</strong> que el ángulo crítico ($\theta_1 > \theta_c$), la refracción ya no es posible. El 100% de la luz se refleja de vuelta al primer medio, como si la superficie fuera un espejo perfecto. A esto se le llama <strong class="text-gray-900">Reflexión Total Interna</strong>.</p>
+                    <p class="mt-4 text-lg text-slate-700">Esta es la tecnología fundamental que permite el funcionamiento de la <strong class="text-gray-900">fibra óptica</strong>, donde la luz queda "atrapada" dentro de un cable y puede transmitir información a grandes distancias.</p>
+                </section>
+            </div>
+
+            <!-- Activities and Problems Pages -->
+            <div id="page-6" class="page">
+                <section class="glass-card p-8">
+                     <h2 class="text-2xl font-semibold text-sky-800 mb-4">Actividad: Completar Frases</h2>
+                    <p class="mb-4 text-sm text-slate-500"><strong>Banco:</strong> interferencia, reflexión, refracción, difracción, Snell.</p>
+                    <div id="completion-container" class="space-y-4">
+                        <div class="flex items-center gap-2 flex-wrap">1. La propiedad de la luz que permite que rebote se llama <input id="c1" data-answer="reflexión" class="completion-input p-1 rounded w-32 text-center">.</div>
+                        <div class="flex items-center gap-2 flex-wrap">2. Cuando la luz cambia su dirección al pasar de un medio a otro, se llama <input id="c2" data-answer="refracción" class="completion-input p-1 rounded w-32 text-center">.</div>
+                        <div class="flex items-center gap-2 flex-wrap">3. La <input id="c3" data-answer="difracción" class="completion-input p-1 rounded w-32 text-center"> ocurre cuando la luz pasa cerca de un obstáculo y se curva.</div>
+                        <div class="flex items-center gap-2 flex-wrap">4. La ley de <input id="c4" data-answer="reflexión" class="completion-input p-1 rounded w-32 text-center"> establece que $\theta_i = \theta_r$.</div>
+                        <div class="flex items-center gap-2 flex-wrap">5. La <input id="c5" data-answer="interferencia" class="completion-input p-1 rounded w-32 text-center"> ocurre cuando dos ondas de luz se superponen.</div>
+                    </div>
+                    <button onclick="checkCompletion()" class="mt-6 gradient-bg hover:opacity-90 text-white py-2 px-4 rounded transition duration-300 transform hover:scale-105">Verificar Respuestas</button>
+                    <p id="completion-feedback" class="mt-4 h-6 font-medium"></p>
+                </section>
+            </div>
+            
+            <div id="page-7" class="page">
+                 <section class="glass-card p-8">
+                    <h2 class="text-2xl font-semibold text-sky-800 mb-4">Problemas Interactivos (1/2)</h2>
+                    <div class="space-y-6">
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">1. ¿Cuál de las siguientes opciones es un ejemplo de reflexión?</p><div id="p1-options" class="grid grid-cols-1 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p1', this, 'p1-exp')">La luz pasando a través de una ventana</button><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p1', this, 'p1-exp')" data-correct="true">La luz que rebota en un espejo</button><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p1', this, 'p1-exp')">La luz que cambia de dirección al entrar en el agua</button></div><div id="p1-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">La reflexión es el fenómeno por el cual la luz "rebota" en una superficie. El cambio de dirección al entrar al agua es refracción.</p></div></div>
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">2. La ley de Snell describe:</p><div id="p2-options" class="grid grid-cols-1 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p2', this, 'p2-exp')">La relación entre el ángulo de incidencia y el de reflexión</button><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p2', this, 'p2-exp')" data-correct="true">La relación entre el ángulo de incidencia y el de refracción</button><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p2', this, 'p2-exp')">El patrón de interferencia de la luz</button></div><div id="p2-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">La Ley de Snell ($n_1 \sin \theta_1 = n_2 \sin \theta_2$) es la fórmula fundamental que gobierna la refracción.</p></div></div>
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">3. ¿Cuál es el índice de refracción del vacío?</p><div id="p3-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p3', this, 'p3-exp')">0</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p3', this, 'p3-exp')" data-correct="true">1</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p3', this, 'p3-exp')">Infinito</button></div><div id="p3-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">El índice de refracción se define como $n=c/v$. En el vacío, la velocidad de la luz es $v=c$, por lo tanto $n=c/c = 1$.</p></div></div>
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">4. La luz incide sobre un espejo con un ángulo de $30^{\circ}$ respecto a la normal. ¿Cuál es el ángulo de reflexión?</p><div id="p4-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p4', this, 'p4-exp')">$60^{\circ}$</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p4', this, 'p4-exp')" data-correct="true">$30^{\circ}$</button></div><div id="p4-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">Según la Ley de la Reflexión, el ángulo de incidencia es igual al ángulo de reflexión: $\theta_i = \theta_r$. Si $\theta_i = 30^{\circ}$, entonces $\theta_r = 30^{\circ}$.</p></div></div>
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">5. Si la velocidad de la luz en un material es $2\times10^{8} \text{ m/s}$, ¿cuál es su índice de refracción? ( $c \approx 3\times10^{8} \text{ m/s}$ )</p><div id="p5-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p5', this, 'p5-exp')">0.66</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p5', this, 'p5-exp')" data-correct="true">1.5</button></div><div id="p5-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">Usamos la fórmula $n = c/v$. $n = (3\times10^{8} \text{ m/s}) / (2\times10^{8} \text{ m/s}) = 1.5$.</p></div></div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="page-8" class="page">
+                 <section class="glass-card p-8">
+                    <h2 class="text-2xl font-semibold text-sky-800 mb-4">Problemas Interactivos (2/2)</h2>
+                    <div class="space-y-6">
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">6. La luz pasa del aire ($n_1=1$) al agua ($n_2=1.33$) con un ángulo de incidencia de $45^{\circ}$. Calcula el ángulo de refracción $\theta_2$.</p><div id="p6-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p6', this, 'p6-exp')">$45^{\circ}$</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p6', this, 'p6-exp')" data-correct="true">$\approx 32.1^{\circ}$</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p6', this, 'p6-exp')">$\approx 60.1^{\circ}$</button></div><div id="p6-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">1. Ley de Snell: $n_1 \sin(\theta_1) = n_2 \sin(\theta_2)$.</p><p class="text-slate-700">2. Despejamos $\sin(\theta_2) = (n_1 \sin(\theta_1)) / n_2$.</p><p class="text-slate-700">3. $\sin(\theta_2) = (1 \cdot \sin(45^{\circ})) / 1.33 \approx 0.531$.</p><p class="text-slate-700">4. $\theta_2 = \arcsin(0.531) \approx 32.1^{\circ}$.</p></div></div>
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">7. ¿Bajo qué condición ocurre la Reflexión Total Interna?</p><div id="p7-options" class="grid grid-cols-1 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p7', this, 'p7-exp')">Siempre que la luz choca con una superficie.</button><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p7', this, 'p7-exp')" data-correct="true">Solo cuando la luz viaja de un medio más denso a uno menos denso ($n_1 > n_2$) y $\theta_1 > \theta_c$.</button><button class="btn-option text-gray-700 p-3 rounded-lg text-left" onclick="checkProblemAnswer('p7', this, 'p7-exp')">Solo cuando la luz viaja de un medio menos denso a uno más denso ($n_1 < n_2$).</button></div><div id="p7-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">Este fenómeno solo puede ocurrir cuando la luz intenta pasar a un medio donde viajaría más rápido (de $n$ alto a $n$ bajo). Si el ángulo de incidencia es mayor que el ángulo crítico, la luz no puede refractarse y se refleja por completo.</p></div></div>
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">8. Un rayo de luz pasa del vidrio ($n_1=1.5$) al aire ($n_2=1$) con un ángulo de incidencia de $30^{\circ}$. Calcula el ángulo de refracción $\theta_2$.</p><div id="p8-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p8', this, 'p8-exp')">$\approx 19.5^{\circ}$</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p8', this, 'p8-exp')" data-correct="true">$\approx 48.6^{\circ}$</button></div><div id="p8-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">1. Ley de Snell: $n_1 \sin(\theta_1) = n_2 \sin(\theta_2)$.</p><p class="text-slate-700">2. $\sin(\theta_2) = (n_1 \sin(\theta_1)) / n_2$.</p><p class="text-slate-700">3. $\sin(\theta_2) = (1.5 \cdot \sin(30^{\circ})) / 1 = 1.5 \cdot 0.5 = 0.75$.</p><p class="text-slate-700">4. $\theta_2 = \arcsin(0.75) \approx 48.6^{\circ}$.</p></div></div>
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">9. ¿Cuál es el ángulo crítico para la luz que viaja del vidrio ($n_1=1.5$) al aire ($n_2=1$)?</p><div id="p9-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p9', this, 'p9-exp')" data-correct="true">$\approx 41.8^{\circ}$</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p9', this, 'p9-exp')">No existe</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p9', this, 'p9-exp')">$\approx 62.5^{\circ}$</button></div><div id="p9-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">1. La reflexión total interna solo ocurre si $n_1 > n_2$, lo cual se cumple (1.5 > 1).</p><p class="text-slate-700">2. Fórmula del ángulo crítico: $\sin(\theta_c) = n_2 / n_1$.</p><p class="text-slate-700">3. $\sin(\theta_c) = 1 / 1.5 \approx 0.667$.</p><p class="text-slate-700">4. $\theta_c = \arcsin(0.667) \approx 41.8^{\circ}$.</p></div></div>
+                        <div class="p-4 border border-gray-200 rounded-lg"><p class="font-medium text-gray-900 mb-3">10. ¿Por qué un lápiz se ve "quebrado" al meterlo en un vaso de agua?</p><div id="p10-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p10', this, 'p10-exp')">Por la reflexión en la superficie</button><button class="btn-option text-gray-700 p-3 rounded-lg" onclick="checkProblemAnswer('p10', this, 'p1S0-exp')" data-correct="true">Por la refracción de la luz</button></div><div id="p10-exp" class="hidden mt-4 p-4 bg-sky-50 rounded-lg"><h4 class="font-semibold text-sky-700">Explicación:</h4><p class="text-slate-700">Los rayos de luz que vienen de la parte sumergida del lápiz cambian de dirección al pasar del agua ($n=1.33$) al aire ($n=1$). Tu cerebro interpreta estos rayos desviados como si vinieran de una posición diferente, haciendo que el lápiz parezca estar quebrado.</p></div></div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="page-9" class="page">
+                <section class="glass-card p-8">
+                    <h2 class="text-2xl font-semibold text-sky-800 mb-4">Conclusiones</h2>
+                    <p class="mb-4 text-lg text-slate-700">Has llegado al final de la guía. Repasemos los puntos clave:</p>
+                    <ul class="list-disc list-inside space-y-2 text-sky-700">
+                        <li><strong class="text-gray-900">Óptica Geométrica</strong> trata la luz como rayos rectos.</li>
+                        <li><strong class="text-gray-900">Ley de Reflexión</strong> ($\theta_i = \theta_r$) gobierna los espejos.</li>
+                        <li><strong class="text-gray-900">Ley de Snell</strong> ($n_1 \sin \theta_1 = n_2 \sin \theta_2$) gobierna la refracción y explica por qué los objetos se ven "quebrados" al pasar del aire al agua.</li>
+                        <li><strong class="text-gray-900">Reflexión Total Interna</strong> es una aplicación de la Ley de Snell y es la base de la fibra óptica.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div id="guide-navigation" class="mt-8 flex justify-between hidden">
+            <button id="prevBtn" onclick="navigate(-1)" class="bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105">Anterior</button>
+            <button id="nextBtn" onclick="navigate(1)" class="gradient-bg hover:opacity-90 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105">Siguiente</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 9;
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            // FIX: Wait for auto-render to finish before showing the page
+            renderMathInElement(document.body, {
+                delimiters: [ {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false} ],
+                throwOnError: false
+            });
+
+            const progressBar = document.getElementById("progressBar");
+            const prevBtn = document.getElementById("prevBtn");
+            const nextBtn = document.getElementById("nextBtn");
+            const progressBarContainer = document.getElementById('progress-bar-container');
+            const navigationContainer = document.getElementById('guide-navigation');
+            const header = document.getElementById('guide-header');
+
+            window.showPage = function(pageNumber) {
+                document.querySelectorAll(".page").forEach(page => page.classList.remove('active'));
+                const newPage = document.getElementById(`page-${pageNumber}`);
+                if (newPage) newPage.classList.add('active');
+
+                if (pageNumber === 1) {
+                    if (header) header.classList.add('hidden');
+                    if (progressBarContainer) progressBarContainer.classList.add('hidden');
+                    if (navigationContainer) navigationContainer.classList.add('hidden');
+                } else {
+                    if (header) header.classList.remove('hidden');
+                    if (progressBarContainer) progressBarContainer.classList.remove('hidden');
+                    if (navigationContainer) navigationContainer.classList.remove('hidden');
+                    
+                    if (progressBar) progressBar.style.width = `${((pageNumber - 1) / (totalPages - 1)) * 100}%`;
+                    if (prevBtn) prevBtn.style.display = pageNumber === 2 ? "none" : "inline-block";
+                    if (nextBtn) nextBtn.textContent = pageNumber === totalPages ? "Reiniciar" : "Siguiente";
+                }
+            }
+
+            window.navigate = function(direction) {
+                const newPage = currentPage + direction;
+                if (direction === 1 && currentPage === totalPages) {
+                    currentPage = 1;
+                } else if (newPage >= 1 && newPage <= totalPages) {
+                    currentPage = newPage;
+                }
+                window.scrollTo(0, 0);
+                showPage(currentPage);
+            }
+
+            // Initial load
+            showPage(currentPage);
+        });
+        
+        function checkProblemAnswer(pId, btn, explanationId) {
+            const opts = document.getElementById(`${pId}-options`);
+            const explanation = document.getElementById(explanationId);
+            if (opts.dataset.answered) return;
+            
+            opts.dataset.answered = 'true';
+            Array.from(opts.getElementsByTagName('button')).forEach(b => b.disabled = true);
+
+            if (btn.hasAttribute('data-correct')) {
+                btn.classList.add('btn-correct');
+            } else {
+                btn.classList.add('btn-incorrect');
+                const correctBtn = opts.querySelector('[data-correct="true"]');
+                if (correctBtn) correctBtn.classList.add('btn-correct');
+            }
+            
+            if (explanation) {
+                explanation.classList.remove('hidden');
+                 renderMathInElement(explanation, {
+                    delimiters: [ {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false} ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function checkCompletion() {
+            const inputs = document.querySelectorAll('#completion-container input');
+            let correctCount = 0;
+            inputs.forEach(input => {
+                const isCorrect = input.value.trim().toLowerCase() === input.dataset.answer.toLowerCase();
+                input.classList.toggle('correct', isCorrect);
+                input.classList.toggle('incorrect', !isCorrect);
+                if (isCorrect) correctCount++;
+            });
+            const feedback = document.getElementById('completion-feedback');
+            feedback.textContent = `Tienes ${correctCount} de ${inputs.length} respuestas correctas.`;
+            feedback.className = correctCount === inputs.length ? 'feedback-correct' : 'feedback-incorrect';
+        }
+    </script>
+</body>
+</html>
